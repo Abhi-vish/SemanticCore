@@ -1,0 +1,56 @@
+# Model Configuration
+model:
+  vocab_size: 10000
+  d_model: 256
+  num_heads: 8
+  num_layers: 4
+  d_ff: 1024
+  max_seq_length: 128
+  dropout: 0.3  
+  pooling_strategy: 'mean'  # Options: 'mean', 'cls', 'max'
+
+# Training Configuration
+training:
+  batch_size: 64
+  learning_rate: 0.0001  
+  weight_decay: 0.1  
+  num_epochs: 10
+  warmup_steps: 200
+  gradient_clip: 1.0
+  early_stopping_patience: 3  
+  label_smoothing: 0.1  
+  
+# Dataset Configuration
+dataset:
+  name: 'ag_news'
+  train_size: 50000  
+  test_size: 5000  
+  max_length: 128
+  
+# Tokenizer Configuration
+tokenizer:
+  vocab_size: 10000
+  min_frequency: 2
+  save_path: 'data/custom_tokenizer.json'
+
+# Loss Configuration
+loss:
+  type: 'contrastive'  # Options: 'contrastive', 'mnr'
+  temperature: 0.05
+  
+# Device Configuration
+device:
+  use_cuda: true 
+  mixed_precision: false  
+  
+# Paths
+paths:
+  output_dir: 'outputs'
+  model_save_path: 'outputs/best_model.pt'
+  tokenizer_path: 'data/custom_tokenizer.json'
+  
+# Logging
+logging:
+  log_interval: 10
+  save_interval: 1
+  visualize: true

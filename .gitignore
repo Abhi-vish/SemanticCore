@@ -1,0 +1,38 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# UV package manager
+.uv/
+
+# Model artifacts (too large for git)
+outputs/*.pt
+outputs/*.pth
+outputs/*.ckpt
+data/custom_tokenizer.json
+
+# Keep documentation and images
+!outputs/*.png
+!outputs/*.jpg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
